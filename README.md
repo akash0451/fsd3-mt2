@@ -5,6 +5,12 @@ A full-stack web application built with **React.js (Vite)**, **Node.js**, **Expr
 **Student Name:** Akash Gupta  
 **Roll Number:** 2500320100122  
 
+### Live Deployment (Render)
+
+- **Frontend App:** https://fsd3-mt2-frontend-scxk.onrender.com
+- **Backend API:** https://fsd3-mt2-backend-h94a.onrender.com
+- **Health Check:** https://fsd3-mt2-backend-h94a.onrender.com/api/health
+
 ---
 
 ## Project Folder Structure
@@ -108,5 +114,26 @@ The frontend runs on `http://localhost:5173` and communicates with the backend v
 
 ## Deployment on Render
 
-- **Backend Web Service:** Root directory `backend`, build command `npm install`, start command `npm start`. Set environment variables `MONGODB_URI`, `CORS_ORIGIN` (your frontend Render URL), and `PORT`.
-- **Frontend Static Site:** Root directory `frontend`, build command `npm install && npm run build`, publish directory `dist`. Set environment variable `VITE_API_URL` to your deployed backend Render URL.
+This repository includes a [`render.yaml`](render.yaml) Blueprint and [`frontend/public/_redirects`](frontend/public/_redirects) for React Router SPA routing.
+
+- **Backend Web Service:** Root directory `backend`, build command `npm install`, start command `npm start`, health check `/api/health`. Set environment variables `MONGODB_URI`, `CORS_ORIGIN`, and `PORT`.
+- **Frontend Static Site:** Root directory `frontend`, build command `npm install && npm run build`, publish directory `dist`. Set environment variable `VITE_API_URL` to your deployed backend Render URL and configure SPA rewrite `/*` → `/index.html`.
+
+### Sample API Usage
+
+```bash
+# Submit a complaint
+curl -X POST https://fsd3-mt2-backend-h94a.onrender.com/api/complaints \
+  -H "Content-Type: application/json" \
+  -d '{
+    "studentName": "Akash Gupta",
+    "rollNumber": "2500320100122",
+    "email": "akash@campus.edu",
+    "category": "Internet",
+    "location": "Hostel Block A, Floor 2",
+    "description": "Wi-Fi router disconnects frequently."
+  }'
+
+# Get dashboard counts
+curl https://fsd3-mt2-backend-h94a.onrender.com/api/dashboard
+```
