@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "check": "node --check server.js && node --check config/db.js && node --check models/Complaint.js && node --check controllers/complaint.controller.js && node --check controllers/dashboard.controller.js && node --check routes/complaint.routes.js && node --check routes/dashboard.routes.js"
   },
   "keywords": [
     "express",
